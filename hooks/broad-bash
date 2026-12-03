@@ -66,7 +66,9 @@ function broad(s,   w, k, a, j, last, m, n) {
   gsub(/[0-9]*>&[0-9-]+/, "", s); gsub(/[0-9]*(>>|>|<<|<)[ \t]*[^ \t]*/, "", s)
   sub(/^git[ \t]+grep[ \t]/, "rg ", s)
   k = split(s, w, /[ \t]+/)
-  if (w[1] == "rg" || w[1] == "ag" || w[1] == "ack") { m = args(s, w); return m < 2 || w[m] !~ /\.[A-Za-z0-9]+$/ || w[m] ~ /\*/ }
+  # file names, counts or an exit code only: no content reaches the context
+  if (w[1] ~ /^(e?grep|rg|ag|ack)$/) for (j = 2; j <= k; j++) if (w[j] ~ /^-[a-zA-Z]*[lLcq]|^--(files-with(out)?-match(es)?|count|quiet)$/) return 0
+  if (w[1] == "rg"|| w[1] == "ag" || w[1] == "ack") { m = args(s, w); return m < 2 || w[m] !~ /\.[A-Za-z0-9]+$/ || w[m] ~ /\*/ }
   if (w[1] == "xargs") return s ~ /[ \t](e?grep|rg|cat|head|tail|wc|nl)([ \t]|$)/
   if (w[1] ~ /^e?grep$/) {
     for (j = 2; j <= k; j++) if (w[j] ~ /^-[a-zA-Z]*[rR]|^--recursive/) return 1

@@ -47,6 +47,8 @@ def test_broad_bash_classifier():
                 "sed -i '' 's/a/b/g' a.py b.py c.py d.py", "sed -i 's/a/b/' *.py", "for i in 1 2 3 4; do echo $i; done",
                 "cat > f.md <<'EOF'\n- *bold*\nEOF",
                 "cat >> f.md <<'EOF'\nruns `grep -rn x . | head -50`. The hook denies it and Sonnet delegates\nEOF\nls",
+                "grep -ril railway docs design-notes --include=*.md", "rg -l foo src/", "grep -rc foo .",
+                "git grep -l foo", "rg --files-with-matches foo", "grep -rq foo . && echo hit",
                 'python3 - <<"PY"\nfor f in (\"a.py\", \"b.py\", \"c.py\", \"d.py\"): print(open(f).read())\nPY', 'echo "a\\"b" && ls', "x" * 30000):
         assert not broad(cmd), cmd
 

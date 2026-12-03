@@ -64,7 +64,8 @@ but never loaded.
      with a pointer to `haiku-scribe:haiku-scribe`. Broad = a recursive/wildcard
      `find`/`grep -r`/`rg`/`git grep`/`ls -R`/`tree`, `xargs` into a reader, a command or
      loop over 4+ files or a glob, a `Glob` with `**`, a content-mode `Grep` on a
-     directory, or a 4th distinct file `Read` this turn. The 4+ threshold matches the
+     directory, or a 4th distinct file `Read` this turn. A search that prints only names,
+     counts or a status (`-l`/`-L`/`-c`/`-q`) is not broad. The 4+ threshold matches the
      agent description's "3 or fewer known files: read directly".
      A retry goes through, so a misjudged call costs one turn.
    - Disarmed for the rest of the turn by a scout call, any edit, or a Bash call that changes
