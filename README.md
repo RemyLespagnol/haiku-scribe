@@ -189,3 +189,7 @@ says which of those docs still hold.
 - Routing eval (paid: runs `claude -p` on your account, never in CI): `python3 bench/route_eval.py -n 2`, then `python3 bench/summary.py`.
 - Field audit (free, reads your local transcripts): `python3 bench/field_audit.py --since YYYY-MM-DD`.
 - Demo GIF: edit `assets/demo.tape`, regenerate with `vhs assets/demo.tape` ([charmbracelet/vhs](https://github.com/charmbracelet/vhs)).
+
+## Delivery
+
+Tickets of this repository can be delivered by fleet from a hub.
